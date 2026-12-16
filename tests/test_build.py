@@ -263,6 +263,9 @@ class EndToEndTests(unittest.TestCase):
         packages = (self.tmp / "Packages").read_bytes()
         stanzas = packages.decode().strip().split("\n\n")
         self.assertEqual([build.parse_control(s)["Version"] for s in stanzas], ["1.0", "1.9", "1.10"])
+        site = build.load_config(self.tmp / "repo.toml").base_url
+        for stanza in stanzas:
+            self.assertEqual(build.parse_control(stanza)["Icon"], f"{site}depictions/com.t.a/icon.png")
         self.assertEqual(gzip.decompress((self.tmp / "Packages.gz").read_bytes()), packages)
         self.assertEqual(bz2.decompress((self.tmp / "Packages.bz2").read_bytes()), packages)
         self.assertEqual(lzma.decompress((self.tmp / "Packages.xz").read_bytes()), packages)

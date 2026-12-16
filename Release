@@ -3,25 +3,25 @@ Label: hp's repo
 Suite: stable
 Version: 1.0
 Codename: ios
-Date: Wed, 16 Dec 2026 02:43:12 UTC
+Date: Wed, 16 Dec 2026 02:44:59 UTC
 Architectures: iphoneos-arm
 Components: main
 Description: legacy iOS tweaks by hp
 MD5Sum:
- 0e5d362f7562414ba83cd2ca1559d980             1004 Packages
- 443e3f8fc749962083b1fce27b2b0c1d              606 Packages.gz
- 65d62264571870ef238558b885e5b1e6              690 Packages.bz2
- 52cd26dc560f8669adf1241148679a9a              688 Packages.xz
- 4b6e9ae3e90cffe3d4cdab3802952bbf              617 Packages.zst
+ 954f10969c6caf7c9e8fd2f2bb4e3622             1002 Packages
+ 920d7a750d37238421f9839ab43a2049              581 Packages.gz
+ a50c779add56531a3443ce00e048005b              654 Packages.bz2
+ 31460ea35adbbb4f908f91da57d29980              656 Packages.xz
+ f1da0d57335f61219f321ea542961d87              587 Packages.zst
 SHA1:
- 5725f7933540de7f4a591d0a82f9a8afa1f2e992             1004 Packages
- 010afeca5fd545dc6a4b2b0ad8f07646d66afa2e              606 Packages.gz
- eeddd67fb1afc1ed6c3dcba0c4a062b49aa22e0e              690 Packages.bz2
- 24658f859065f2069457ba5f6d323961c06a02ee              688 Packages.xz
- a17a58026e22b6d924d22c51711e7afb0ca47666              617 Packages.zst
+ 4a66134b0cb18c9cfc57ae8c8993da3e88c24395             1002 Packages
+ 6ef68bd0b2efc89576c77bb33e07525b8cbf0deb              581 Packages.gz
+ eecd99e1b89a61cb9cf80fd955f4386d27b5692a              654 Packages.bz2
+ e5d3fc18b78421701fe970d0409d69ae43177595              656 Packages.xz
+ 1ad8062ac24b1356f8ce9a681c8a7fb50f06d45d              587 Packages.zst
 SHA256:
- efc60fe1960c5ea0fad2667da86788581498f9306a11ad45216af1a00c1c02b4             1004 Packages
- 5a7fc9b12ad1f802f04c437efb67b28d7e430fcacafbbccd5aea0b5c08b984ce              606 Packages.gz
- 40625e18a548359bb4741f9eb5e70241a52e00ec506184822f57452bd05deb97              690 Packages.bz2
- 360734928d6365dec444108532ce021343823c84f25d352fe176ea314457a723              688 Packages.xz
- fa95947ab77db9c2fa91ce92aaf5951110f4e2d5c641516b075074366054cd1a              617 Packages.zst
+ a4409c741b09a0a06677732a5aa550c6a9759285f22fa2eaea65aa09aaa4ee85             1002 Packages
+ 8225969d492636d32e3b40cc975bb34b42a794f4a0b39feb27a8be9fced87d1a              581 Packages.gz
+ 67691353e9e96534a8369d8969e6d8b1d054cb368eaabe564a79e73605d4a987              654 Packages.bz2
+ 0e09f7473692a85b7250c79d0486f6e7b4f44c2f9cb6f7f86d609d085eae850b              656 Packages.xz
+ d652f8a0a20c97d17ab074319c7de7e50d8fb084b494a868b21fd97a9fc11750              587 Packages.zst

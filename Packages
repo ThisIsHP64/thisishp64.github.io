@@ -4,7 +4,7 @@ Section: Tweaks
 Author: ThisIsHP64
 Maintainer: ThisIsHP64
 Depends: firmware (>= 5.1.1), firmware (<< 5.1.2), mobilesubstrate, preferenceloader, ldid, com.skyglow.assistantx, com.skyglow.tlsfix
-Icon: file:///Library/PreferenceBundles/SpiralSettings.bundle/package-icon.png
+Icon: https://thisishp64.github.io/depictions/dev.thisishp64.spiral/icon.png
 Description: Siri enabler for non-Siri devices on iOS 5.1.1
  Spiral enables Siri on unsupported iPhone and iPod touch devices on iOS 5.1.1.
  Spiral installs Siri from Apple's own iPhone 4S restore image, downloaded

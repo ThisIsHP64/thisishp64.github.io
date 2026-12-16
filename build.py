@@ -681,6 +681,10 @@ def build(root: Path) -> list[str]:
             warnings.append(icon_warning)
         pages[package] = (page, changelog, shots, icon)
     with_icons = {package for package, page in pages.items() if page[3] is not None}
+    # a file:// icon only resolves after install, so point package managers at the hosted copy instead
+    for entry in entries:
+        if entry.package in with_icons:
+            entry.fields["Icon"] = f"{config.base_url}depictions/{entry.package}/icon.png"
     index_html = render_index(config, latest, index_template, with_icons)
 
     zstd_available = shutil.which("zstd") is not None
