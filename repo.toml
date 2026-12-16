@@ -3,7 +3,7 @@
 base_url = "https://thisishp64.github.io/"
 origin = "hp's repo"
 label = "hp's repo"
-description = "Tweaks for legacy iOS."
+description = "legacy iOS tweaks by hp"
 maintainer = "ThisIsHP64"
 suite = "stable"
 codename = "ios"

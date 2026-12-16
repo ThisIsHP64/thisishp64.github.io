@@ -149,7 +149,7 @@ class RenderTests(unittest.TestCase):
 
     def test_escapes_user_text(self) -> None:
         info = {"description": ["<script>alert(1)</script>"], "credits": [{"name": "<i>x</i>", "role": "a & b"}]}
-        page, _ = build.render_depiction(self.entry, info, [], self.template, self.changelog)
+        page, _ = build.render_depiction(self.entry, info, [], self.template, self.changelog, "https://example.github.io/")
         self.assertNotIn("<script>alert", page)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", page)
         self.assertIn("&lt;b&gt;Evil&lt;/b&gt;", page)
@@ -159,11 +159,11 @@ class RenderTests(unittest.TestCase):
     def test_rejects_script_link(self) -> None:
         info = {"links": [{"title": "x", "url": "javascript:alert(1)"}]}
         with self.assertRaises(build.BuildError):
-            build.render_depiction(self.entry, info, [], self.template, self.changelog)
+            build.render_depiction(self.entry, info, [], self.template, self.changelog, "https://example.github.io/")
 
     def test_compatibility_and_changelog(self) -> None:
         info = {"min_ios": 5, "max_ios": 9, "changelog": [{"version": "1.0", "changes": ["newest-change"]}, {"version": "0.9", "changes": ["older-change"]}]}
-        page, changelog = build.render_depiction(self.entry, info, ["a.png"], self.template, self.changelog)
+        page, changelog = build.render_depiction(self.entry, info, ["a.png"], self.template, self.changelog, "https://example.github.io/")
         self.assertIn("major >= 5 && major <= 9", page)
         self.assertIn("Requires iOS 5 to 9.", page)
         self.assertIn('src="screenshots/a.png"', page)
@@ -173,7 +173,7 @@ class RenderTests(unittest.TestCase):
         self.assertIn("older-change", changelog)
 
     def test_no_compat_without_bounds(self) -> None:
-        page, changelog = build.render_depiction(self.entry, {}, [], self.template, self.changelog)
+        page, changelog = build.render_depiction(self.entry, {}, [], self.template, self.changelog, "https://example.github.io/")
         self.assertNotIn("incompatible\"", page)
         self.assertIsNone(changelog)
 
@@ -229,6 +229,10 @@ class EndToEndTests(unittest.TestCase):
         index = (self.tmp / "index.html").read_text()
         self.assertIn('href="depictions/com.t.a/"', index)
         self.assertIn("1.10", index)
+        site = build.load_config(self.tmp / "repo.toml").base_url
+        self.assertIn(f'href="{site}favicon.ico"', index)
+        page = (self.tmp / "depictions" / "com.t.a" / "index.html").read_text()
+        self.assertIn(f'rel="apple-touch-icon" href="{site}apple-touch-icon.png"', page)
 
     def test_bad_config_fails_cleanly(self) -> None:
         (self.tmp / "repo.toml").write_text('base_url = "ftp://nope"\n')

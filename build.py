@@ -471,8 +471,14 @@ def render_changelog_entry(item: dict[str, Any]) -> str:
 
 
 def render_depiction(
-    entry: PackageEntry, info: dict[str, Any], screenshots: list[str], template: Template, changelog_template: Template
+    entry: PackageEntry,
+    info: dict[str, Any],
+    screenshots: list[str],
+    template: Template,
+    changelog_template: Template,
+    site: str,
 ) -> tuple[str, str | None]:
+    # site is the repo base url, used for absolute links to shared files such as the favicon
     paragraphs = info.get("description") or control_description(entry.fields)
     description = "\n".join(f"\t\t\t<p>{esc(p)}</p>" for p in paragraphs) or "\t\t\t<p>No description.</p>"
 
@@ -495,6 +501,7 @@ def render_depiction(
         changelog_page = changelog_template.substitute(
             name=esc(entry.name),
             stylesheet=STYLESHEET,
+            site=esc(site),
             entries="\n".join(render_changelog_entry(item) for item in changelog),
         )
 
@@ -525,6 +532,7 @@ def render_depiction(
     page = template.substitute(
         name=esc(entry.name),
         stylesheet=STYLESHEET,
+        site=esc(site),
         compatibility=render_compatibility(info),
         description=description,
         screenshots=shots,
@@ -547,6 +555,7 @@ def render_index(config: RepoConfig, latest: dict[str, PackageEntry], template: 
         label=esc(config.label),
         description=esc(config.description),
         stylesheet=STYLESHEET,
+        site=esc(config.base_url),
         cydia_link=esc(cydia_link),
         base_url=esc(config.base_url),
         packages=packages,
@@ -607,7 +616,7 @@ def build(root: Path) -> list[str]:
         info_dir = root / "packages" / package
         info = load_info(info_dir / "info.toml")
         shots = find_screenshots(info_dir / "screenshots")
-        page, changelog = render_depiction(entry, info, [s.name for s in shots], depiction_template, changelog_template)
+        page, changelog = render_depiction(entry, info, [s.name for s in shots], depiction_template, changelog_template, config.base_url)
         pages[package] = (page, changelog, shots)
     index_html = render_index(config, latest, index_template)
 

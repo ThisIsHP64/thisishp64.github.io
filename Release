@@ -3,10 +3,10 @@ Label: hp's repo
 Suite: stable
 Version: 1.0
 Codename: ios
-Date: Wed, 16 Dec 2026 01:53:17 UTC
+Date: Wed, 16 Dec 2026 02:01:05 UTC
 Architectures: iphoneos-arm
 Components: main
-Description: Tweaks for legacy iOS.
+Description: legacy iOS tweaks by hp
 MD5Sum:
  9a22492355a6c5c33b644413e82f6465              545 Packages
  eb87624ef9b78935acfe97daec373d13              375 Packages.gz
