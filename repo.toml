@@ -1,10 +1,10 @@
 # repository metadata written into the Release file and used to build absolute urls.
 # base_url must end with a slash and match where github pages serves this site.
 base_url = "https://thisishp64.github.io/"
-origin = "gearturner://"
-label = "gearturner://"
+origin = "hp's repo"
+label = "hp's repo"
 description = "Tweaks for legacy iOS."
-maintainer = "gearturner"
+maintainer = "ThisIsHP64"
 suite = "stable"
 codename = "ios"
 version = "1.0"

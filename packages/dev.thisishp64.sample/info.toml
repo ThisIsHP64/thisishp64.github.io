@@ -1,11 +1,11 @@
-# depiction content for com.gearturner.sample.
+# depiction content for dev.thisishp64.sample.
 # min_ios and max_ios drive the compatibility banner (major versions, inclusive).
 min_ios = 5
 max_ios = 10
 
 description = [
   "A placeholder package that proves the repo works.",
-  "Installs a single text file to /Library/gearturner and does nothing else.",
+  "Installs a single text file to /Library/thisishp64 and does nothing else.",
 ]
 
 [[changelog]]
@@ -17,5 +17,5 @@ title = "Source code"
 url = "https://github.com/ThisIsHP64/thisishp64.github.io"
 
 [[credits]]
-name = "gearturner"
+name = "ThisIsHP64"
 role = "development"

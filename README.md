@@ -1,4 +1,4 @@
-# gearturner:// Cydia repo
+# hp's repo
 
 An APT repository for legacy iOS tweaks, served by GitHub Pages at
 https://thisishp64.github.io/. Depictions use Cydia's own stylesheet, so they get the iOS 6 grouped look in Cydia
@@ -26,7 +26,7 @@ and Mobile Safari.
    With Theos, add `THEOS_PLATFORM_DEB_COMPRESSION_TYPE = gzip` to the Makefile and leave
    `THEOS_PACKAGE_SCHEME` unset (rootless packages don't apply to legacy iOS). `build.py` warns about any deb
    that uses another compression.
-2. Copy `packages/com.gearturner.sample/info.toml` to `packages/<your.package.id>/info.toml` and edit it.
+2. Copy `packages/dev.thisishp64.sample/info.toml` to `packages/dev.thisishp64.<name>/info.toml` and edit it. Package ids follow the form `dev.thisishp64.<name>` (lowercase letters, digits, `.`, `+`, `-`).
    Every field is optional. Without the file, the depiction uses the deb's `Description`. Changelog entries go
    newest first.
 3. Run the build and the tests:
@@ -41,7 +41,7 @@ and Mobile Safari.
 To publish a new version, add the new deb next to the old one. Cydia offers the newest version and keeps older
 ones available for downgrades. Remove a deb from `debs/` to unpublish it.
 
-Delete `debs/com.gearturner.sample_1.0.0_iphoneos-arm.deb` and `packages/com.gearturner.sample/` once you have a
+Delete `debs/dev.thisishp64.sample_1.0.0_iphoneos-arm.deb` and `packages/dev.thisishp64.sample/` once you have a
 real tweak in the repo.
 
 ## Publishing

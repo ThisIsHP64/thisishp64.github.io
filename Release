@@ -1,27 +1,27 @@
-Origin: gearturner://
-Label: gearturner://
+Origin: hp's repo
+Label: hp's repo
 Suite: stable
 Version: 1.0
 Codename: ios
-Date: Wed, 16 Dec 2026 01:50:29 UTC
+Date: Wed, 16 Dec 2026 01:53:17 UTC
 Architectures: iphoneos-arm
 Components: main
 Description: Tweaks for legacy iOS.
 MD5Sum:
- 8f6cc4db82d7151533a939727d0518a8              545 Packages
- f305fdcb68b1cef0efbfad8ac0ceb025              371 Packages.gz
- 9358965e66d2cd506c941a8c517ab737              405 Packages.bz2
- 256fe69a30e5a0812dee7df27dde5f11              444 Packages.xz
- c18ce1835ede34b802b3236277de89a4              372 Packages.zst
+ 9a22492355a6c5c33b644413e82f6465              545 Packages
+ eb87624ef9b78935acfe97daec373d13              375 Packages.gz
+ 9ecf895362857cbd80ec7c1c49736a6e              409 Packages.bz2
+ 9459e5f74647dce02accad2ae38ad2bb              448 Packages.xz
+ a64cfaf80b803adab53021f0c56b6b25              373 Packages.zst
 SHA1:
- 9cfd9af887b1007af6bb478ce0c9c54f5541a4ec              545 Packages
- 53197189d36b6b7837e89d3e4e4c2b2a6137659f              371 Packages.gz
- f093badb793bc70401bfd5954c919632a1c4121c              405 Packages.bz2
- 3720a99ef70987db34cff05c4ab1d6afb5666560              444 Packages.xz
- e8e09bf64bc5b7af68d077f5423847ebd8c1f0de              372 Packages.zst
+ 377f1cac8b0b38e050860bfa90a471d0ded98c51              545 Packages
+ e07274ac3928b3e85d27b92deacba10a4b4cb4a5              375 Packages.gz
+ 8435b98c4154ad9edb07b1d2ad5312145cc8fefc              409 Packages.bz2
+ e28d9624319464361990767fab9d178127b813b3              448 Packages.xz
+ 7f85ad06798dab87884c6a897d2817d885b8a500              373 Packages.zst
 SHA256:
- 126bc289e211f6ae44fe4c0bff70dc73cee84d71315eb71d5925e4a20a6dbd34              545 Packages
- e89ca3ecacd61a2a0cc32994667a7a34f9146660924ee4ae5e50a2276a76b60f              371 Packages.gz
- 98ac76f04805d0084ce193ce4665a28c6e87ed34d319a318e5799ca9b91b24de              405 Packages.bz2
- 1d98da162d8921b3e4829024d1076b257b26a15bf651904bf856a7b4e588cbac              444 Packages.xz
- 003ebb0dacb3eb565110bfe7dcd5b0e73fdcf80c3034e339d8380c198a02a910              372 Packages.zst
+ a3a09e680e1182fd482003969f30c00e8bc838bd078fc94ee22a5167bd9d1d00              545 Packages
+ 0a891784ca4df130482c8b5d8dcac100c999d29b8694a194949b327bcb648f6a              375 Packages.gz
+ 3c6e099fc519c04ed48b65957576abbc37949e88e285d9e69222f1255e680aef              409 Packages.bz2
+ 987f0e0ad42f3b93201ed7ed2b9f51e9a6561f4f596f74b7da5936e34351c02e              448 Packages.xz
+ 3872886ad1d0740b1f981cefdf9113842ab06fab2c4cabcf7d2c7a3117d50f42              373 Packages.zst
