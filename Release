@@ -1,0 +1,27 @@
+Origin: gearturner://
+Label: gearturner://
+Suite: stable
+Version: 1.0
+Codename: ios
+Date: Wed, 16 Dec 2026 01:50:29 UTC
+Architectures: iphoneos-arm
+Components: main
+Description: Tweaks for legacy iOS.
+MD5Sum:
+ 8f6cc4db82d7151533a939727d0518a8              545 Packages
+ f305fdcb68b1cef0efbfad8ac0ceb025              371 Packages.gz
+ 9358965e66d2cd506c941a8c517ab737              405 Packages.bz2
+ 256fe69a30e5a0812dee7df27dde5f11              444 Packages.xz
+ c18ce1835ede34b802b3236277de89a4              372 Packages.zst
+SHA1:
+ 9cfd9af887b1007af6bb478ce0c9c54f5541a4ec              545 Packages
+ 53197189d36b6b7837e89d3e4e4c2b2a6137659f              371 Packages.gz
+ f093badb793bc70401bfd5954c919632a1c4121c              405 Packages.bz2
+ 3720a99ef70987db34cff05c4ab1d6afb5666560              444 Packages.xz
+ e8e09bf64bc5b7af68d077f5423847ebd8c1f0de              372 Packages.zst
+SHA256:
+ 126bc289e211f6ae44fe4c0bff70dc73cee84d71315eb71d5925e4a20a6dbd34              545 Packages
+ e89ca3ecacd61a2a0cc32994667a7a34f9146660924ee4ae5e50a2276a76b60f              371 Packages.gz
+ 98ac76f04805d0084ce193ce4665a28c6e87ed34d319a318e5799ca9b91b24de              405 Packages.bz2
+ 1d98da162d8921b3e4829024d1076b257b26a15bf651904bf856a7b4e588cbac              444 Packages.xz
+ 003ebb0dacb3eb565110bfe7dcd5b0e73fdcf80c3034e339d8380c198a02a910              372 Packages.zst

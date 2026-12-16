@@ -1,0 +1,21 @@
+# depiction content for com.gearturner.sample.
+# min_ios and max_ios drive the compatibility banner (major versions, inclusive).
+min_ios = 5
+max_ios = 10
+
+description = [
+  "A placeholder package that proves the repo works.",
+  "Installs a single text file to /Library/gearturner and does nothing else.",
+]
+
+[[changelog]]
+version = "1.0.0"
+changes = ["Initial release."]
+
+[[links]]
+title = "Source code"
+url = "https://github.com/ThisIsHP64/thisishp64.github.io"
+
+[[credits]]
+name = "gearturner"
+role = "development"

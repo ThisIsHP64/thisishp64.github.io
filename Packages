@@ -1,0 +1,15 @@
+Package: com.gearturner.sample
+Name: Sample Tweak
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: A placeholder package that proves the repo works.
+Maintainer: gearturner
+Author: gearturner
+Section: Tweaks
+Depends: firmware (>= 5.0)
+Filename: debs/com.gearturner.sample_1.0.0_iphoneos-arm.deb
+Size: 716
+MD5sum: cda1350eb63e1e2d2c8599bb71d5fbe1
+SHA1: 778ac72cfe116258f0f30c579bfa0dcbbf0f72d1
+SHA256: b09916926d3ccd05d0090851b9f8fa99113f9d1d550c5638df7882d0b8254323
+Depiction: https://thisishp64.github.io/depictions/com.gearturner.sample/

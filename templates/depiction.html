@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>$name</title>
+	<link rel="stylesheet" type="text/css" href="$stylesheet">
+	<style>
+		b, strong { font-weight: bold !important; }
+		.compatible, .incompatible { display: none; }
+		.shots { overflow-x: auto; white-space: nowrap; padding: 0 9px 9px; }
+		.shots img { height: 240px; margin-right: 8px; border-radius: 6px; }
+	</style>
+</head>
+<body class="pinstripe">
+	<panel>
+$compatibility
+		<label>Description</label>
+		<block>
+$description
+		</block>
+$screenshots
+$latest_changelog
+$links
+$credits
+		<label>Details</label>
+		<fieldset>
+$details
+		</fieldset>
+	</panel>
+</body>
+</html>
