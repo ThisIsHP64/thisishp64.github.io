@@ -33,7 +33,14 @@ CONFIG = build.RepoConfig(
 )
 
 
-def make_deb(dest: Path, package: str, version: str, compression: str = "gzip", extra: str = "") -> Path:
+def make_deb(
+    dest: Path,
+    package: str,
+    version: str,
+    compression: str = "gzip",
+    extra: str = "",
+    files: dict[str, bytes] | None = None,
+) -> Path:
     """build a minimal deb with dpkg-deb so tests exercise the real container format."""
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "pkg"
@@ -43,6 +50,9 @@ def make_deb(dest: Path, package: str, version: str, compression: str = "gzip", 
             f"Description: test package\nMaintainer: Someone <a@b.c>\n{extra}"
         )
         (src / "file.txt").write_text("x")
+        for rel, content in (files or {}).items():
+            (src / rel).parent.mkdir(parents=True, exist_ok=True)
+            (src / rel).write_bytes(content)
         out = dest / f"{package}_{version}.deb"
         subprocess.run(
             ["dpkg-deb", "--root-owner-group", f"-Z{compression}", "-b", str(src), str(out)],
@@ -140,6 +150,47 @@ class EntryTests(unittest.TestCase):
             build.build_entry(deb, self.tmp, CONFIG, control_text="Package: ../evil\nVersion: 1\nArchitecture: iphoneos-arm\n")
 
 
+PNG = build.PNG_MAGIC + b"rest of a png"
+
+
+class IconTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "debs").mkdir()
+        self.info_dir = self.tmp / "packages" / "com.t.a"
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.tmp)
+
+    def entry(self, extra: str = "", files: dict[str, bytes] | None = None) -> build.PackageEntry:
+        deb = make_deb(self.tmp / "debs", "com.t.a", "1.0", extra=extra, files=files)
+        return build.build_entry(deb, self.tmp, CONFIG)
+
+    def test_extracts_icon_named_by_control(self) -> None:
+        entry = self.entry("Icon: file:///Library/A.bundle/icon.png\n", {"Library/A.bundle/icon.png": PNG})
+        self.assertEqual(build.find_icon(entry, self.info_dir), (PNG, None))
+
+    def test_override_wins(self) -> None:
+        entry = self.entry("Icon: file:///Library/A.bundle/icon.png\n", {"Library/A.bundle/icon.png": PNG})
+        self.info_dir.mkdir(parents=True)
+        (self.info_dir / "icon.png").write_bytes(PNG + b"override")
+        self.assertEqual(build.find_icon(entry, self.info_dir), (PNG + b"override", None))
+
+    def test_missing_or_bad_icon_warns(self) -> None:
+        missing = self.entry("Icon: file:///Library/nope.png\n")
+        icon, warning = build.find_icon(missing, self.info_dir)
+        self.assertIsNone(icon)
+        self.assertIn("not found", warning or "")
+        self.info_dir.mkdir(parents=True)
+        (self.info_dir / "icon.png").write_bytes(b"<svg></svg>")
+        icon, warning = build.find_icon(missing, self.info_dir)
+        self.assertIsNone(icon)
+        self.assertIn("not a PNG", warning or "")
+
+    def test_no_icon_field_is_silent(self) -> None:
+        self.assertEqual(build.find_icon(self.entry(), self.info_dir), (None, None))
+
+
 class RenderTests(unittest.TestCase):
     def setUp(self) -> None:
         self.template = build.load_template(ROOT, "depiction.html")
@@ -200,7 +251,10 @@ class EndToEndTests(unittest.TestCase):
 
     def test_full_build(self) -> None:
         make_deb(self.tmp / "debs", "com.t.a", "1.0")
-        make_deb(self.tmp / "debs", "com.t.a", "1.10")
+        # the list icon must come from the newest version, so only 1.10 carries one
+        make_deb(
+            self.tmp / "debs", "com.t.a", "1.10", extra="Icon: file:///icon.png\n", files={"icon.png": PNG}
+        )
         make_deb(self.tmp / "debs", "com.t.a", "1.9")
         (self.tmp / "depictions" / "com.t.gone").mkdir(parents=True)
         warnings = build.build(self.tmp)
@@ -231,6 +285,8 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("1.10", index)
         site = build.load_config(self.tmp / "repo.toml").base_url
         self.assertIn(f'href="{site}favicon.ico"', index)
+        self.assertIn('src="depictions/com.t.a/icon.png"', index)
+        self.assertEqual((self.tmp / "depictions" / "com.t.a" / "icon.png").read_bytes(), PNG)
         page = (self.tmp / "depictions" / "com.t.a" / "index.html").read_text()
         self.assertIn(f'rel="apple-touch-icon" href="{site}apple-touch-icon.png"', page)
 

@@ -3,7 +3,7 @@ Label: hp's repo
 Suite: stable
 Version: 1.0
 Codename: ios
-Date: Wed, 16 Dec 2026 02:36:22 UTC
+Date: Wed, 16 Dec 2026 02:43:12 UTC
 Architectures: iphoneos-arm
 Components: main
 Description: legacy iOS tweaks by hp

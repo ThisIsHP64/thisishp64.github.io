@@ -8,12 +8,14 @@ import bz2
 import gzip
 import hashlib
 import html
+import io
 import lzma
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tomllib
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -32,6 +34,9 @@ PACKAGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9.+-]+$")
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._+~-]+$")
 SCREENSHOT_EXTS = {".png", ".jpg", ".jpeg", ".gif"}
 ALLOWED_URL_SCHEMES = {"", "http", "https", "mailto", "cydia"}
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+# keeps a mistaken Icon path from publishing something huge as the list icon
+ICON_MAX_BYTES = 1 << 20
 
 # fields this script owns; any copy inside a deb's control file is replaced so a deb cannot
 # point clients at the wrong file or hash.
@@ -259,6 +264,53 @@ def file_digests(path: Path) -> dict[str, str]:
             sha1.update(chunk)
             sha256.update(chunk)
     return {"MD5sum": md5.hexdigest(), "SHA1": sha1.hexdigest(), "SHA256": sha256.hexdigest()}
+
+
+def extract_deb_file(deb: Path, member: str) -> bytes | None:
+    """read one regular file out of a deb's payload in memory, never writing the archive to disk."""
+    try:
+        result = subprocess.run(["dpkg-deb", "--fsys-tarfile", str(deb)], capture_output=True, check=False)
+    except FileNotFoundError as exc:
+        raise BuildError("dpkg-deb is required but was not found on PATH") from exc
+    if result.returncode != 0:
+        raise BuildError(f"{deb.name}: dpkg-deb failed: {result.stderr.decode(errors='replace').strip()}")
+    wanted = member.lstrip("/")
+    try:
+        with tarfile.open(fileobj=io.BytesIO(result.stdout)) as tar:
+            for item in tar:
+                name = item.name[2:] if item.name.startswith("./") else item.name
+                if name != wanted:
+                    continue
+                if not item.isfile() or item.size > ICON_MAX_BYTES:
+                    return None
+                handle = tar.extractfile(item)
+                return handle.read() if handle else None
+    except tarfile.TarError as exc:
+        raise BuildError(f"{deb.name}: unreadable payload: {exc}") from exc
+    return None
+
+
+def find_icon(entry: PackageEntry, info_dir: Path) -> tuple[bytes | None, str | None]:
+    """returns png bytes for the package list icon and an optional warning.
+
+    packages/<id>/icon.png wins; otherwise the file the deb's Icon field points at is pulled out of
+    the deb, since cydia can only show that path once the package is installed.
+    """
+    override = info_dir / "icon.png"
+    if override.is_file():
+        data = override.read_bytes()
+        source = f"packages/{entry.package}/icon.png"
+    else:
+        icon_field = entry.fields.get("Icon", "")
+        if not icon_field.startswith("file://"):
+            return None, None
+        data = extract_deb_file(entry.deb_path, icon_field[len("file://") :])
+        source = f"{entry.deb_path.name} ({icon_field})"
+        if data is None:
+            return None, f"{source}: icon file not found in the deb or too large, so the list shows no icon"
+    if len(data) > ICON_MAX_BYTES or not data.startswith(PNG_MAGIC):
+        return None, f"{source}: icon is not a PNG under 1 MB, so the list shows no icon"
+    return data, None
 
 
 def depiction_url(config: RepoConfig, package: str) -> str:
@@ -544,9 +596,16 @@ def render_depiction(
     return page, changelog_page
 
 
-def render_index(config: RepoConfig, latest: dict[str, PackageEntry], template: Template) -> str:
+def render_index(
+    config: RepoConfig, latest: dict[str, PackageEntry], template: Template, with_icons: set[str]
+) -> str:
     rows = [
-        _row(esc(entry.name), esc(entry.version), href=f"depictions/{esc(entry.package)}/")
+        _row(
+            esc(entry.name),
+            esc(entry.version),
+            href=f"depictions/{esc(entry.package)}/",
+            icon=f"depictions/{esc(entry.package)}/icon.png" if entry.package in with_icons else None,
+        )
         for entry in sorted(latest.values(), key=lambda e: e.name.lower())
     ]
     packages = "\n".join(rows) if rows else "\t\t\t<div><div>No packages yet.</div></div>"
@@ -611,14 +670,18 @@ def build(root: Path) -> list[str]:
             warnings.append(f"packages/{folder.name} has no matching deb in debs/, so it is not published")
 
     # render everything before touching disk so a bad info.toml leaves the old site intact
-    pages: dict[str, tuple[str, str | None, list[Path]]] = {}
+    pages: dict[str, tuple[str, str | None, list[Path], bytes | None]] = {}
     for package, entry in latest.items():
         info_dir = root / "packages" / package
         info = load_info(info_dir / "info.toml")
         shots = find_screenshots(info_dir / "screenshots")
         page, changelog = render_depiction(entry, info, [s.name for s in shots], depiction_template, changelog_template, config.base_url)
-        pages[package] = (page, changelog, shots)
-    index_html = render_index(config, latest, index_template)
+        icon, icon_warning = find_icon(entry, info_dir)
+        if icon_warning:
+            warnings.append(icon_warning)
+        pages[package] = (page, changelog, shots, icon)
+    with_icons = {package for package, page in pages.items() if page[3] is not None}
+    index_html = render_index(config, latest, index_template, with_icons)
 
     zstd_available = shutil.which("zstd") is not None
     if not zstd_available:
@@ -638,12 +701,14 @@ def build(root: Path) -> list[str]:
     depictions = root / "depictions"
     if depictions.exists():
         shutil.rmtree(depictions)
-    for package, (page, changelog, shots) in pages.items():
+    for package, (page, changelog, shots, icon) in pages.items():
         out = depictions / package
         out.mkdir(parents=True)
         (out / "index.html").write_text(page, encoding="utf-8")
         if changelog is not None:
             (out / "changelog.html").write_text(changelog, encoding="utf-8")
+        if icon is not None:
+            (out / "icon.png").write_bytes(icon)
         if shots:
             (out / "screenshots").mkdir()
             for shot in shots:

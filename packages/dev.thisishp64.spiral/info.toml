@@ -9,7 +9,7 @@ description = [
   "Open Settings > Spiral and tap Install Siri. Stay on Wi-Fi and charging: the download is about 750 MB and needs about 35 MB free on the system partition. Restart SpringBoard when asked, then turn Siri on in Settings > General > Siri.",
   "Supported: iPhone 4 (tested), iPod touch 4th generation and iPhone 3GS (expected to work). iPod touch 3rd generation needs a headset for its microphone. iPads are not supported.",
   "Requires AssistantX and TLSFix from the Skyglow repo. Uninstalling removes every file Spiral installed.",
-  "I built Spiral with the assistance of Claude Code. If you do not want to use it because of this, I entirely understand. I thoroughly tested every feature by hand before adding it.",
+  "AI Usage Disclosure: I built Spiral with the assistance of Claude Code. If you do not want to use it because of this, I entirely understand. I thoroughly tested every feature by hand before adding it.",
 ]
 
 [[changelog]]
