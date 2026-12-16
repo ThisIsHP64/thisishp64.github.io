@@ -1,9 +1,0 @@
-Package: dev.thisishp64.sample
-Name: Sample Tweak
-Version: 1.0.0
-Architecture: iphoneos-arm
-Description: A placeholder package that proves the repo works.
-Maintainer: ThisIsHP64
-Author: ThisIsHP64
-Section: Tweaks
-Depends: firmware (>= 5.0)

@@ -1,0 +1,41 @@
+# depiction content for dev.thisishp64.spiral.
+# the Depends field already limits installs to 5.1.1; the banner only checks the major version.
+min_ios = 5
+max_ios = 5
+
+description = [
+  "Spiral enables Siri on unsupported iPhone and iPod touch devices on iOS 5.1.1.",
+  "Siri's files come straight from Apple to your device, out of Apple's iPhone 4S restore image, and AssistantX answers Siri's requests in place of Apple's dead servers. The package ships no Apple files.",
+  "Open Settings > Spiral and tap Install Siri. Stay on Wi-Fi and charging: the download is about 750 MB and needs about 35 MB free on the system partition. Restart SpringBoard when asked, then turn Siri on in Settings > General > Siri.",
+  "Supported: iPhone 4 (tested), iPod touch 4th generation and iPhone 3GS (expected to work). iPod touch 3rd generation needs a headset for its microphone. iPads are not supported.",
+  "Requires AssistantX and TLSFix from the Skyglow repo. Uninstalling removes every file Spiral installed.",
+  "I built Spiral with the assistance of Claude Code. If you do not want to use it because of this, I entirely understand. I thoroughly tested every feature by hand before adding it.",
+]
+
+[[changelog]]
+version = "1.0"
+changes = ["Initial release."]
+
+[[links]]
+title = "Add the Skyglow repo"
+url = "cydia://url/https://cydia.saurik.com/api/share#?source=http://cydia.skyglow.es/"
+
+[[links]]
+title = "AssistantX"
+url = "http://cydia.skyglow.es/depictions/com.skyglow.assistantx/depictions/index.html"
+
+[[links]]
+title = "Source code"
+url = "https://github.com/ThisIsHP64/spiral"
+
+[[credits]]
+name = "ThisIsHP64"
+role = "Spiral"
+
+[[credits]]
+name = "Requis"
+role = "AssistantX"
+
+[[credits]]
+name = "nfzerox and Requis"
+role = "TLSFix"

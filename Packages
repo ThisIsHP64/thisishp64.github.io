@@ -1,15 +1,21 @@
-Package: dev.thisishp64.sample
-Name: Sample Tweak
-Version: 1.0.0
-Architecture: iphoneos-arm
-Description: A placeholder package that proves the repo works.
-Maintainer: ThisIsHP64
-Author: ThisIsHP64
+Package: dev.thisishp64.spiral
+Name: Spiral
 Section: Tweaks
-Depends: firmware (>= 5.0)
-Filename: debs/dev.thisishp64.sample_1.0.0_iphoneos-arm.deb
-Size: 730
-MD5sum: 592c0a497a2bd5b111a73e7d431b2ad2
-SHA1: 2c4bee22477bdcbabac8db191b73674a69b2143a
-SHA256: b181bbb164327240dd68a873e78fd728f2e29ca6d8cfc6ab22139b03aad07f88
-Depiction: https://thisishp64.github.io/depictions/dev.thisishp64.sample/
+Author: ThisIsHP64
+Maintainer: ThisIsHP64
+Depends: firmware (>= 5.1.1), firmware (<< 5.1.2), mobilesubstrate, preferenceloader, ldid, com.skyglow.assistantx, com.skyglow.tlsfix
+Icon: file:///Library/PreferenceBundles/SpiralSettings.bundle/package-icon.png
+Description: Siri enabler for non-Siri devices on iOS 5.1.1
+ Spiral enables Siri on unsupported iPhone and iPod touch devices on iOS 5.1.1.
+ Spiral installs Siri from Apple's own iPhone 4S restore image, downloaded
+ straight from Apple to your device. AssistantX answers Siri requests.
+ Open Settings > Spiral to install.
+Architecture: iphoneos-arm
+Version: 1.0
+Installed-Size: 536
+Filename: debs/dev.thisishp64.spiral_1.0_iphoneos-arm.deb
+Size: 104760
+MD5sum: 51f633a49d6caa838b219c0099acff6a
+SHA1: f4e3f656cc98b1a23c0a649d755776ee9a2f4a0e
+SHA256: 62181be18ef3575abbb291d6a5778a434f0afa21a5e4a4fd786add3a94f77090
+Depiction: https://thisishp64.github.io/depictions/dev.thisishp64.spiral/

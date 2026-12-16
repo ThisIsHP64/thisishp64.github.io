@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>Spiral</title>
+	<link rel="stylesheet" type="text/css" href="//cydia.saurik.com/cytyle/style-3163da6b7950852a03d31ea77735f4e1d2ba6699.css">
+	<link rel="icon" href="https://thisishp64.github.io/favicon.ico">
+	<link rel="apple-touch-icon" href="https://thisishp64.github.io/apple-touch-icon.png">
+	<style>
+		b, strong { font-weight: bold !important; }
+		.compatible, .incompatible { display: none; }
+		.shots { overflow-x: auto; white-space: nowrap; padding: 0 9px 9px; }
+		.shots img { height: 240px; margin-right: 8px; border-radius: 6px; }
+	</style>
+</head>
+<body class="pinstripe">
+	<panel>
+		<fieldset class="compatible">
+			<a style="background-color: #eefff0"><img class="icon" src="//cache.saurik.com/crystal/256x256/actions/agt_action_success.png"><div><div><label>Your device is compatible!</label></div></div></a>
+		</fieldset>
+		<fieldset class="incompatible">
+			<a style="background-color: #ffeef0"><img class="icon" src="//cache.saurik.com/crystal/256x256/actions/agt_action_fail.png"><div><div><label>Requires iOS 5.</label></div></div></a>
+		</fieldset>
+		<script>
+			// cydia and mobile safari both report the ios major version in the user agent
+			(function () {
+				var match = navigator.userAgent.match(/CPU (?:iPhone )?OS (\d+)_/);
+				var major = match ? parseInt(match[1], 10) : 0;
+				var ok = major >= 5 && major <= 5;
+				document.querySelector(ok ? '.compatible' : '.incompatible').style.display = 'block';
+			})();
+		</script>
+		<label>Description</label>
+		<block>
+			<p>Spiral enables Siri on unsupported iPhone and iPod touch devices on iOS 5.1.1.</p>
+			<p>Siri&#x27;s files come straight from Apple to your device, out of Apple&#x27;s iPhone 4S restore image, and AssistantX answers Siri&#x27;s requests in place of Apple&#x27;s dead servers. The package ships no Apple files.</p>
+			<p>Open Settings &gt; Spiral and tap Install Siri. Stay on Wi-Fi and charging: the download is about 750 MB and needs about 35 MB free on the system partition. Restart SpringBoard when asked, then turn Siri on in Settings &gt; General &gt; Siri.</p>
+			<p>Supported: iPhone 4 (tested), iPod touch 4th generation and iPhone 3GS (expected to work). iPod touch 3rd generation needs a headset for its microphone. iPads are not supported.</p>
+			<p>Requires AssistantX and TLSFix from the Skyglow repo. Uninstalling removes every file Spiral installed.</p>
+			<p>I built Spiral with the assistance of Claude Code. If you do not want to use it because of this, I entirely understand. I thoroughly tested every feature by hand before adding it.</p>
+		</block>
+
+		<label>Changelog</label>
+		<fieldset>
+			<div>
+				<p><strong>Version 1.0</strong></p>
+				<hr>
+				<ul><li>Initial release.</li></ul>
+			</div>
+		</fieldset>
+		<fieldset>
+			<a href="changelog.html"><img class="icon" style="border-radius:5px" src="//cache.saurik.com/crystal/256x256/apps/clock.png"><div><div><label>View full changelog</label></div></div></a>
+		</fieldset>
+		<label>Links</label>
+		<fieldset>
+			<a href="cydia://url/https://cydia.saurik.com/api/share#?source=http://cydia.skyglow.es/"><div><div><label>Add the Skyglow repo</label></div></div></a>
+			<a href="http://cydia.skyglow.es/depictions/com.skyglow.assistantx/depictions/index.html"><div><div><label>AssistantX</label></div></div></a>
+			<a href="https://github.com/ThisIsHP64/spiral"><div><div><label>Source code</label></div></div></a>
+		</fieldset>
+		<label>Credits</label>
+		<fieldset>
+			<a><div><div><label>ThisIsHP64</label><label class="detail">Spiral</label></div></div></a>
+			<a><div><div><label>Requis</label><label class="detail">AssistantX</label></div></div></a>
+			<a><div><div><label>nfzerox and Requis</label><label class="detail">TLSFix</label></div></div></a>
+		</fieldset>
+		<label>Details</label>
+		<fieldset>
+			<a><div><div><label>Version</label><label class="detail">1.0</label></div></div></a>
+			<a><div><div><label>Package</label><label class="detail">dev.thisishp64.spiral</label></div></div></a>
+			<a><div><div><label>Section</label><label class="detail">Tweaks</label></div></div></a>
+			<a><div><div><label>Author</label><label class="detail">ThisIsHP64</label></div></div></a>
+			<a><div><div><label>Maintainer</label><label class="detail">ThisIsHP64</label></div></div></a>
+			<a><div><div><label>Depends</label><label class="detail">firmware (&gt;= 5.1.1), firmware (&lt;&lt; 5.1.2), mobilesubstrate, preferenceloader, ldid, com.skyglow.assistantx, com.skyglow.tlsfix</label></div></div></a>
+		</fieldset>
+	</panel>
+</body>
+</html>

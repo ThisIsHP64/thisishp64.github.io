@@ -5,7 +5,5 @@ __pycache__/
 *.key
 *.pem
 .DS_Store
-# scratch builds of sample packages
-sample/*.deb
 # local editor and preview settings
 .claude/
